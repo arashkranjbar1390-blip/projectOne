@@ -92,7 +92,9 @@
             border: 1px solid rgb(54, 54, 191);
             color: aliceblue;
         }
-
+        option{
+            border-radius: 10px;
+        }
         input::placeholder {
             color: gray;
             font-size: 12px;
@@ -137,7 +139,6 @@
             font-size: 18px;
         }
 
-        /* لیست برنامه ها */
         ul {
             width: 90%;
             padding: 0;
@@ -218,8 +219,8 @@
             height: 20px;
         }
 
-        /* موبایل */
-        @media (max-width: 600px) {
+
+        @media (max-width: 700px) {
 
             body {
                 padding: 15px 8px;
@@ -232,10 +233,6 @@
                 padding: 10px 5px;
             }
 
-            #username {
-                width: 100%;
-                max-width: 500px;
-            }
 
             .title {
                 width: 95%;
@@ -268,6 +265,7 @@
             li {
                 flex-wrap: wrap;
                 padding: 12px 10px;
+                justify-content: center;
             }
 
             .work-order {
@@ -281,6 +279,6 @@
             }
 
             .day-order {
-                min-width: 55px;
+                min-width: 90px;
             }
         }
