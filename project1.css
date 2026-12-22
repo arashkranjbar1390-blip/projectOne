@@ -1,0 +1,286 @@
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px 10px;
+            background-color: #000;
+            font-family: Tahoma, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            color: aliceblue;
+        }
+
+        /* ورودی نام کاربر */
+        #username {
+            width: min(800px, 95%);
+            height: 35px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            background-color: #181818;
+            border: 1px solid rgb(54, 54, 191);
+            outline: none;
+            color: aliceblue;
+        }
+
+        /* فرم اصلی */
+        form {
+            width: 800px;
+            max-width: 95%;
+            height: auto;
+            padding: 10px;
+            background-color: black;
+            border: 1px solid #292929;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .title {
+            width: 90%;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: aliceblue;
+            font-size: 20px;
+            border-bottom: 2px solid rgb(54, 54, 191);
+            text-align: center;
+        }
+
+        .title h1 {
+            font-size: 22px;
+        }
+
+        .inp {
+            width: 90%;
+            height: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        input {
+            width: 21%;
+            min-width: 0;
+            height: 35px;
+            padding: 5px 8px;
+            border-radius: 8px;
+            background-color: rgba(24, 24, 24, 0.595);
+            border: 1px solid rgb(54, 54, 191);
+            outline: none;
+            color: aliceblue;
+        }
+
+        input:focus {
+            border-color: #7185ff;
+        }
+
+        select {
+            width: 21%;
+            height: 35px;
+            border-radius: 8px;
+            background-color: rgba(24, 24, 24, 0.595);
+            border: 1px solid rgb(54, 54, 191);
+            color: aliceblue;
+        }
+
+        input::placeholder {
+            color: gray;
+            font-size: 12px;
+            opacity: 1;
+        }
+
+        .btn {
+            width: 90%;
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid rgba(68, 63, 63, 0.818);
+        }
+
+        #btn {
+            width: 180px;
+            height: 40px;
+            background-color: rgb(57, 57, 156);
+            color: aliceblue;
+            font-size: 18px;
+            outline: none;
+            border: none;
+            border-radius: 13px;
+            cursor: pointer;
+        }
+
+        #btn:hover {
+            background-color: rgb(75, 75, 190);
+        }
+
+        .text {
+            width: 90%;
+            display: flex;
+            align-items: center;
+            color: antiquewhite;
+        }
+
+        .text h2 {
+            font-size: 18px;
+        }
+
+        /* لیست برنامه ها */
+        ul {
+            width: 90%;
+            padding: 0;
+            margin: 20px 0;
+            list-style: none;
+        }
+
+        li {
+            width: 100%;
+            min-height: 65px;
+            padding: 10px 15px;
+            margin-top: 12px;
+            background-color: #151515;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            direction: rtl;
+            color: aliceblue;
+            gap: 10px;
+        }
+
+        .work-order {
+            flex: 1;
+            text-align: right;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .time-order {
+            width: auto;
+            min-width: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            direction: ltr;
+            padding: 0 12px;
+            border-left: 1px solid #333;
+            border-right: 1px solid #333;
+        }
+
+        .starttime-order,
+        .endtime-order {
+            font-size: 13px;
+            color: #bdbdbd;
+            white-space: nowrap;
+        }
+
+        .time-order span:nth-child(2) {
+            color: #526bff;
+            font-weight: bold;
+        }
+
+        .day-order {
+            min-width: 65px;
+            text-align: center;
+            color: #6680ff;
+            font-size: 13px;
+        }
+
+        .btndelte {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 9px;
+            border: 1px solid #353535;
+            background-color: #242424;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .btndelte img {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* موبایل */
+        @media (max-width: 600px) {
+
+            body {
+                padding: 15px 8px;
+                justify-content: flex-start;
+            }
+
+            form {
+                width: 100%;
+                max-width: 500px;
+                padding: 10px 5px;
+            }
+
+            #username {
+                width: 100%;
+                max-width: 500px;
+            }
+
+            .title {
+                width: 95%;
+            }
+
+            .title h1 {
+                font-size: 19px;
+            }
+
+            .inp {
+                width: 90%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .inp input,
+            .inp select {
+                width: 100%;
+                height: 40px;
+            }
+
+            .btn {
+                width: 90%;
+            }
+
+            ul {
+                width: 95%;
+            }
+
+            li {
+                flex-wrap: wrap;
+                padding: 12px 10px;
+            }
+
+            .work-order {
+                min-width: 100px;
+            }
+
+            .time-order {
+                min-width: 120px;
+                padding: 0 6px;
+                gap: 5px;
+            }
+
+            .day-order {
+                min-width: 55px;
+            }
+        }
