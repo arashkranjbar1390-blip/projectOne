@@ -1,4 +1,3 @@
-
 let db;
 
 const myName = document.querySelector('#work');
@@ -13,10 +12,6 @@ const boxCheck = document.getElementById('boxCheck');
 const allWork = document.getElementById('allWork');
 
 const menuDark = document.getElementById('darkligth');
-
-/* =========================
-   تغییر تم
-========================= */
 
 const savedTheme = localStorage.getItem('theme');
 
@@ -41,10 +36,6 @@ menuDark.addEventListener('click', () => {
     }
 
 });
-
-/* =========================
-   اتصال به دیتابیس
-========================= */
 
 window.onload = () => {
 
@@ -71,18 +62,12 @@ window.onload = () => {
 
         db = request.result;
 
-        console.log('Database opened successfully');
-
         displayData();
         updateStats();
 
     };
 
 };
-
-/* =========================
-   اضافه کردن کار
-========================= */
 
 const addData = (e) => {
 
@@ -126,10 +111,6 @@ const addData = (e) => {
 
 };
 
-/* =========================
-   نمایش کارها
-========================= */
-
 const displayData = () => {
 
     list.innerHTML = '';
@@ -152,10 +133,11 @@ const displayData = () => {
             const end = document.createElement('span');
             const dayText = document.createElement('span');
 
+            const edit = document.createElement('div');
             const checkBox = document.createElement('input');
-            checkBox.type = 'checkbox';
-
             const timeorder = document.createElement('div');
+
+            checkBox.type = 'checkbox';
 
             name.textContent = data.work;
             start.textContent = data.startTime;
@@ -166,11 +148,12 @@ const displayData = () => {
             start.classList.add('starttime-order');
             end.classList.add('endtime-order');
             dayText.classList.add('day-order');
-
+            edit.classList.add('edit');
             timeorder.classList.add('time-order');
             checkBox.classList.add('check-box');
 
-            /* وضعیت ذخیره شده چک باکس */
+            edit.textContent = 'ویرایش';
+
             checkBox.checked = data.completed === true;
 
             if (checkBox.checked) {
@@ -189,10 +172,47 @@ const displayData = () => {
             listItem.appendChild(timeorder);
             listItem.appendChild(dayText);
             listItem.appendChild(checkBox);
-
+            listItem.appendChild(edit);
+            edit.innerHTML = '<img src="./image/icons8-edit-25 (1).png" alt="">'
             listItem.setAttribute('data-contact-id', data.id);
 
-            /* ذخیره وضعیت چک باکس */
+            edit.addEventListener('click', () => {
+
+                const newName = prompt('نام جدید کار را وارد کن:', data.work);
+
+                if (newName === null || newName.trim() === '') {
+                    return;
+                }
+
+                const updateTransaction = db.transaction(
+                    ['contacts'],
+                    'readwrite'
+                );
+
+                const store = updateTransaction.objectStore('contacts');
+                const getRequest = store.get(data.id);
+
+                getRequest.onsuccess = () => {
+
+                    const savedData = getRequest.result;
+
+                    if (savedData) {
+                        savedData.work = newName.trim();
+                        store.put(savedData);
+                    }
+
+                };
+
+                updateTransaction.oncomplete = () => {
+                    displayData();
+                };
+
+                updateTransaction.onerror = () => {
+                    console.log('Error editing task');
+                };
+
+            });
+
             checkBox.addEventListener('change', () => {
 
                 const updateTransaction = db.transaction(
@@ -232,7 +252,6 @@ const displayData = () => {
 
             });
 
-            /* دکمه حذف */
             const deleteButton = document.createElement('button');
 
             deleteButton.type = 'button';
@@ -268,10 +287,6 @@ const displayData = () => {
     };
 
 };
-
-/* =========================
-   محاسبه آمار
-========================= */
 
 const updateStats = () => {
 
@@ -316,10 +331,6 @@ const updateStats = () => {
 
 };
 
-/* =========================
-   حذف کار
-========================= */
-
 const deleteItem = (e) => {
 
     const contactId = Number(
@@ -343,6 +354,5 @@ const deleteItem = (e) => {
     };
 
 };
-
 
 form.addEventListener('submit', addData);

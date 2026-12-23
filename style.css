@@ -7,7 +7,7 @@ body {
     margin: 0;
     min-height: 100vh;
     padding: 20px 10px;
-    background-color: #000;
+    background: #000;
     font-family: Tahoma, sans-serif;
     display: flex;
     flex-direction: column;
@@ -18,12 +18,13 @@ body {
 }
 
 /* منو */
+
 .menu {
     width: 800px;
     max-width: 95%;
     min-height: 75px;
     padding: 12px 20px;
-    background-color: #080808;
+    background: #080808;
     border: 1px solid rgb(57, 57, 156);
     border-radius: 18px;
     display: flex;
@@ -46,7 +47,7 @@ body {
 
 #darkligth {
     padding: 10px 15px;
-    background-color: #222;
+    background: #222;
     color: white;
     border: 1px solid #526bff;
     border-radius: 10px;
@@ -56,16 +57,16 @@ body {
 }
 
 #darkligth:hover {
-    background-color: #38388c;
+    background: #38388c;
 }
 
-/* فرم اصلی */
+/* فرم */
+
 form {
     width: 800px;
     max-width: 95%;
-    height: auto;
     padding: 10px;
-    background-color: black;
+    background: #000;
     border: 1px solid #292929;
     border-radius: 20px;
     display: flex;
@@ -73,10 +74,9 @@ form {
     align-items: center;
 }
 
-/* عنوان */
 .title {
     width: 90%;
-    height: 60px;
+    min-height: 60px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -91,20 +91,19 @@ form {
 }
 
 /* آمار */
+
 .plan {
     width: 90%;
-    height: auto;
     display: flex;
     justify-content: space-between;
-    margin-top: 30px;
-    margin-bottom: 30px;
+    margin: 30px 0;
     border-bottom: 2px solid rgb(54, 54, 191);
 }
 
 .boxCheck,
 .allWork {
     width: 40%;
-    height: 100px;
+    min-height: 100px;
     border: 2px solid rgb(54, 54, 191);
     border-radius: 17px;
     margin-bottom: 20px;
@@ -123,6 +122,7 @@ form {
 }
 
 /* نوار پیشرفت */
+
 .progress-box {
     width: 90%;
     max-width: 500px;
@@ -152,9 +152,9 @@ form {
 }
 
 /* ورودی ها */
+
 .inp {
     width: 90%;
-    height: auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -162,70 +162,66 @@ form {
     gap: 10px;
 }
 
-input {
+.inp input,
+.inp select {
     width: 21%;
     min-width: 0;
     height: 35px;
     padding: 5px 8px;
     border-radius: 8px;
-    background-color: rgba(24, 24, 24, 0.595);
+    background: rgba(24, 24, 24, 0.595);
     border: 1px solid rgb(54, 54, 191);
     outline: none;
     color: aliceblue;
 }
 
-input:focus {
+.inp input:focus,
+.inp select:focus {
     border-color: #7185ff;
+    box-shadow: 0 0 0 2px rgba(82, 107, 255, 0.15);
 }
 
-input::placeholder {
+.inp input::placeholder {
     color: gray;
     font-size: 12px;
-    opacity: 1;
 }
 
-select {
-    width: 21%;
-    height: 35px;
-    border-radius: 8px;
-    background-color: rgba(24, 24, 24, 0.595);
-    border: 1px solid rgb(54, 54, 191);
-    color: aliceblue;
-}
-
-option {
-    border-radius: 10px;
+.inp option {
+    background: #181818;
+    color: white;
 }
 
 /* دکمه ثبت */
+
 .btn {
     width: 90%;
-    height: 70px;
+    min-height: 70px;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 10px;
-    margin-bottom: 10px;
+    margin: 10px 0;
     border-bottom: 2px solid rgba(68, 63, 63, 0.818);
 }
 
 #btn {
     width: 180px;
     height: 40px;
-    background-color: rgb(57, 57, 156);
+    background: rgb(57, 57, 156);
     color: aliceblue;
     font-size: 18px;
     outline: none;
     border: none;
     border-radius: 13px;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 #btn:hover {
-    background-color: rgb(75, 75, 190);
+    background: rgb(75, 75, 190);
 }
 
 /* عنوان لیست */
+
 .text {
     width: 90%;
     display: flex;
@@ -238,6 +234,7 @@ option {
 }
 
 /* لیست برنامه ها */
+
 ul {
     width: 90%;
     padding: 0;
@@ -251,7 +248,7 @@ li {
     min-height: 65px;
     padding: 10px 15px;
     margin-top: 12px;
-    background-color: #151515;
+    background: #151515;
     border: 1px solid #292929;
     border-radius: 12px;
     display: flex;
@@ -264,13 +261,13 @@ li {
 
 .work-order {
     flex: 1;
+    min-width: 0;
     text-align: right;
     font-size: 14px;
     overflow-wrap: anywhere;
 }
 
 .time-order {
-    width: auto;
     min-width: 150px;
     display: flex;
     align-items: center;
@@ -301,18 +298,85 @@ li {
     font-size: 13px;
 }
 
+/* چک باکس */
+
+.check-box {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    background: #181818;
+    border: 2px solid #526bff;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+    position: relative;
+}
+
+.check-box:checked {
+    background: #526bff;
+    border-color: #526bff;
+}
+
+.check-box:checked::after {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    top: 2px;
+    left: 6px;
+}
+
+/* دکمه ویرایش */
+
+.edit {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    border: 1px solid #353b68;
+    background: #20243c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit:hover {
+    background: #343c79;
+    border-color: #7185ff;
+}
+
+.edit img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
 /* دکمه حذف */
+
 .btndelte {
     width: 38px;
     height: 38px;
     flex-shrink: 0;
     border-radius: 9px;
-    border: 1px solid #353535;
-    background-color: #242424;
+    border: 1px solid #663333;
+    background: #302020;
     display: flex;
     justify-content: center;
     align-items: center;
     cursor: pointer;
+    transition: 0.3s;
+}
+
+.btndelte:hover {
+    background: #572222;
+    border-color: #ff5555;
 }
 
 .btndelte img {
@@ -320,36 +384,17 @@ li {
     height: 20px;
 }
 
-/* چک باکس */
-.check-box {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 22px;
-    height: 22px;
-    flex-shrink: 0;
-    background-color: #181818;
-    border: 2px solid #526bff;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.check-box:checked {
-    background-color: #526bff;
-    border-color: #526bff;
-}
-
 /* =========================
    LIGHT MODE
 ========================= */
 
 body.light-mode {
-    background-color: #eef0fa;
+    background: #eef0fa;
     color: #17172b;
 }
 
 body.light-mode form {
-    background-color: #fff;
+    background: #fff;
     border: 2px solid #b8b8e0;
     box-shadow: 0 5px 25px rgba(50, 50, 120, 0.08);
 }
@@ -363,30 +408,35 @@ body.light-mode .text {
     color: #17172b;
 }
 
-body.light-mode input,
-body.light-mode select {
-    background-color: #f7f7ff;
+body.light-mode .inp input,
+body.light-mode .inp select {
+    background: #f7f7ff;
     color: #17172b;
     border: 1.5px solid #8888c9;
 }
 
-body.light-mode input:focus,
-body.light-mode select:focus {
+body.light-mode .inp input:focus,
+body.light-mode .inp select:focus {
     border-color: #4545d9;
     box-shadow: 0 0 0 2px rgba(69, 69, 217, 0.12);
 }
 
-body.light-mode input::placeholder {
+body.light-mode .inp input::placeholder {
     color: #77778c;
 }
 
+body.light-mode .inp option {
+    background: white;
+    color: #17172b;
+}
+
 body.light-mode #btn {
-    background-color: #4545c9;
+    background: #4545c9;
     color: white;
 }
 
 body.light-mode #btn:hover {
-    background-color: #3333a8;
+    background: #3333a8;
 }
 
 body.light-mode .plan {
@@ -395,18 +445,18 @@ body.light-mode .plan {
 
 body.light-mode .boxCheck,
 body.light-mode .allWork {
-    background-color: #f8f8ff;
+    background: #f8f8ff;
     border: 2px solid #8585d5;
     color: #17172b;
 }
 
 body.light-mode .progress {
-    background-color: #d3d5e8;
+    background: #d3d5e8;
     border: 1px solid #a7a9cc;
 }
 
 body.light-mode #progressFill {
-    background-color: #4545d9;
+    background: #4545d9;
 }
 
 body.light-mode #progressText {
@@ -414,7 +464,7 @@ body.light-mode #progressText {
 }
 
 body.light-mode li {
-    background-color: #fff;
+    background: #fff;
     color: #17172b;
     border: 1.5px solid #b5b5d8;
     box-shadow: 0 3px 8px rgba(40, 40, 100, 0.06);
@@ -439,22 +489,31 @@ body.light-mode .day-order {
 }
 
 body.light-mode .check-box {
-    background-color: #fff;
+    background: #fff;
     border: 2px solid #5555cf;
 }
 
 body.light-mode .check-box:checked {
-    background-color: #526bff;
+    background: #526bff;
     border-color: #3535c9;
 }
 
+body.light-mode .edit {
+    background: #eeeeff;
+    border: 1px solid #9999d9;
+}
+
+body.light-mode .edit:hover {
+    background: #ddddff;
+}
+
 body.light-mode .btndelte {
-    background-color: #fff0f0;
+    background: #fff0f0;
     border: 1px solid #e59b9b;
 }
 
 body.light-mode .menu {
-    background-color: #fff;
+    background: #fff;
     border: 2px solid #9999d9;
     box-shadow: 0 4px 15px rgba(50, 50, 120, 0.08);
 }
@@ -468,13 +527,13 @@ body.light-mode .creator strong {
 }
 
 body.light-mode #darkligth {
-    background-color: #eeeeff;
+    background: #eeeeff;
     color: #222255;
     border: 1.5px solid #7777d9;
 }
 
 body.light-mode #darkligth:hover {
-    background-color: #ddddff;
+    background: #ddddff;
 }
 
 body.light-mode .btn {
@@ -486,6 +545,7 @@ body.light-mode .btn {
 ========================= */
 
 @media (max-width: 700px) {
+
     body {
         padding: 15px 10px;
         justify-content: flex-start;
@@ -521,11 +581,15 @@ body.light-mode .btn {
 
     .title {
         width: 100%;
-        height: 55px;
+        min-height: 55px;
     }
 
     .title h1 {
         font-size: 18px;
+    }
+
+    .plan {
+        width: 95%;
     }
 
     .inp {
@@ -544,13 +608,13 @@ body.light-mode .btn {
         padding: 8px 10px;
     }
 
-    input::placeholder {
+    .inp input::placeholder {
         font-size: 13px;
     }
 
     .btn {
         width: 100%;
-        height: 60px;
+        min-height: 60px;
         margin-top: 8px;
     }
 
@@ -580,11 +644,11 @@ body.light-mode .btn {
         padding: 13px;
         margin-top: 10px;
         display: grid;
-        grid-template-columns: 1fr auto;
+        grid-template-columns: 1fr auto auto auto;
         grid-template-areas:
-            "work delete"
-            "time time"
-            "day day";
+            "work work work work"
+            "time time time time"
+            "day check edit delete";
         gap: 12px;
         border-radius: 12px;
     }
@@ -619,6 +683,19 @@ body.light-mode .btn {
         min-width: 0;
         text-align: center;
         font-size: 13px;
+        align-self: center;
+    }
+
+    .check-box {
+        grid-area: check;
+        justify-self: center;
+        align-self: center;
+    }
+
+    .edit {
+        grid-area: edit;
+        width: 36px;
+        height: 36px;
     }
 
     .btndelte {
@@ -627,7 +704,8 @@ body.light-mode .btn {
         height: 36px;
     }
 
-    .btndelte img {
+    .btndelte img,
+    .edit img {
         width: 19px;
         height: 19px;
     }
@@ -642,6 +720,7 @@ body.light-mode .btn {
 }
 
 @media (max-width: 360px) {
+
     body {
         padding: 10px 6px;
     }
