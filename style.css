@@ -144,6 +144,7 @@
             padding: 0;
             margin: 20px 0;
             list-style: none;
+            direction: ltr;
         }
 
         li {
@@ -218,8 +219,73 @@
             width: 20px;
             height: 20px;
         }
+.check-box {
+    appearance: none;
+    -webkit-appearance: none;
 
+    width: 22px;
+    height: 22px;
 
+    background-color: #181818;
+    border: 2px solid #526bff;
+    border-radius: 6px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.check-box:checked {
+    background-color: #526bff;
+    border-color: #526bff;
+}
+
+.plan{
+    width: 90%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid rgb(54, 54, 191);
+}
+.boxCheck{
+    width: 40%;
+    height: 100px;
+    border: 2px solid rgb(54, 54, 191);
+    border-radius: 17px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    h2{
+        margin: 0;
+        padding: 0;
+    }
+    h3{
+        margin: 0;
+        padding: 0;
+    }
+}
+.allWork{
+    width: 40%;
+    height: 100px;
+    border: 2px solid rgb(54, 54, 191);
+    border-radius: 17px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    h2{
+        margin: 0;
+        padding: 0;
+    }
+    h3{
+        margin: 0;
+        padding: 0;
+    }
+}
 @media (max-width: 700px) {
 
     body {
@@ -357,7 +423,12 @@
 }
 
 @media (max-width: 360px) {
-
+    h3{
+        font-size: 10px;
+    }
+    h2{
+        font-size: 15px;
+    }
     body {
         padding: 10px 6px;
     }
