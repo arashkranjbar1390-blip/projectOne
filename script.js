@@ -274,7 +274,18 @@ const updateStats = () => {
 
             boxCheck.textContent = completed;
             allWork.textContent = total;
+            boxCheck.textContent = completed;
+allWork.textContent = total;
 
+let percentage = total === 0
+    ? 0
+    : Math.round((completed / total) * 100);
+
+document.getElementById('progressFill').style.width =
+    percentage + '%';
+
+document.getElementById('progressText').textContent =
+    percentage + '%';
         }
     };
 };
