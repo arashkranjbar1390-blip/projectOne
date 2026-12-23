@@ -1,152 +1,129 @@
-        * {
-            box-sizing: border-box;
-        }
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            padding: 20px 10px;
-            background-color: #000;
-            font-family: Tahoma, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            color: aliceblue;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        /* ورودی نام کاربر */
-        #username {
-            width: min(800px, 95%);
-            height: 35px;
-            padding: 5px 10px;
-            border-radius: 8px;
-            background-color: #181818;
-            border: 1px solid rgb(54, 54, 191);
-            outline: none;
-            color: aliceblue;
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px 10px;
+    background-color: #000;
+    font-family: Tahoma, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: aliceblue;
+}
 
-        /* فرم اصلی */
-        form {
-            width: 800px;
-            max-width: 95%;
-            height: auto;
-            padding: 10px;
-            background-color: black;
-            border: 1px solid #292929;
-            border-radius: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+/* منو */
+.menu {
+    width: 800px;
+    max-width: 95%;
+    min-height: 75px;
+    padding: 12px 20px;
+    background-color: #080808;
+    border: 1px solid rgb(57, 57, 156);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
 
-        .title {
-            width: 90%;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: aliceblue;
-            font-size: 20px;
-            border-bottom: 2px solid rgb(54, 54, 191);
-            text-align: center;
-        }
+.creator {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12px;
+}
 
-        .title h1 {
-            font-size: 22px;
-        }
+.creator strong {
+    color: #7185ff;
+    font-size: 15px;
+}
 
-        .inp {
-            width: 90%;
-            height: auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 20px;
-            gap: 10px;
-        }
+#darkligth {
+    padding: 10px 15px;
+    background-color: #222;
+    color: white;
+    border: 1px solid #526bff;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: Tahoma;
+    transition: 0.3s;
+}
 
-        input {
-            width: 21%;
-            min-width: 0;
-            height: 35px;
-            padding: 5px 8px;
-            border-radius: 8px;
-            background-color: rgba(24, 24, 24, 0.595);
-            border: 1px solid rgb(54, 54, 191);
-            outline: none;
-            color: aliceblue;
-        }
+#darkligth:hover {
+    background-color: #38388c;
+}
 
-        input:focus {
-            border-color: #7185ff;
-        }
+/* فرم اصلی */
+form {
+    width: 800px;
+    max-width: 95%;
+    height: auto;
+    padding: 10px;
+    background-color: black;
+    border: 1px solid #292929;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
-        select {
-            width: 21%;
-            height: 35px;
-            border-radius: 8px;
-            background-color: rgba(24, 24, 24, 0.595);
-            border: 1px solid rgb(54, 54, 191);
-            color: aliceblue;
-        }
-        option{
-            border-radius: 10px;
-        }
-        input::placeholder {
-            color: gray;
-            font-size: 12px;
-            opacity: 1;
-        }
+/* عنوان */
+.title {
+    width: 90%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: aliceblue;
+    font-size: 20px;
+    border-bottom: 2px solid rgb(54, 54, 191);
+    text-align: center;
+}
 
-        .btn {
-            width: 90%;
-            height: 70px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-top: 10px;
-            margin-bottom: 10px;
-            border-bottom: 2px solid rgba(68, 63, 63, 0.818);
-        }
+.title h1 {
+    font-size: 22px;
+}
 
-        #btn {
-            width: 180px;
-            height: 40px;
-            background-color: rgb(57, 57, 156);
-            color: aliceblue;
-            font-size: 18px;
-            outline: none;
-            border: none;
-            border-radius: 13px;
-            cursor: pointer;
-        }
+/* آمار */
+.plan {
+    width: 90%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid rgb(54, 54, 191);
+}
 
-        #btn:hover {
-            background-color: rgb(75, 75, 190);
-        }
+.boxCheck,
+.allWork {
+    width: 40%;
+    height: 100px;
+    border: 2px solid rgb(54, 54, 191);
+    border-radius: 17px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+}
 
-        .text {
-            width: 90%;
-            display: flex;
-            align-items: center;
-            color: antiquewhite;
-        }
+.boxCheck h2,
+.boxCheck h3,
+.allWork h2,
+.allWork h3 {
+    margin: 0;
+    padding: 0;
+}
 
-        .text h2 {
-            font-size: 18px;
-        }
-
-        ul {
-            width: 90%;
-            padding: 0;
-            margin: 20px 0;
-            list-style: none;
-            direction: ltr;
-        }
-        .progress-box {
+/* نوار پیشرفت */
+.progress-box {
     width: 90%;
     max-width: 500px;
     margin: 25px auto;
@@ -173,89 +150,186 @@
     color: white;
     font-size: 18px;
 }
-        li {
-            width: 100%;
-            min-height: 65px;
-            padding: 10px 15px;
-            margin-top: 12px;
-            background-color: #151515;
-            border: 1px solid #292929;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            direction: rtl;
-            color: aliceblue;
-            gap: 10px;
-        }
 
-        .work-order {
-            flex: 1;
-            text-align: right;
-            font-size: 14px;
-            overflow-wrap: anywhere;
-        }
+/* ورودی ها */
+.inp {
+    width: 90%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+}
 
-        .time-order {
-            width: auto;
-            min-width: 150px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            direction: ltr;
-            padding: 0 12px;
-            border-left: 1px solid #333;
-            border-right: 1px solid #333;
-        }
+input {
+    width: 21%;
+    min-width: 0;
+    height: 35px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background-color: rgba(24, 24, 24, 0.595);
+    border: 1px solid rgb(54, 54, 191);
+    outline: none;
+    color: aliceblue;
+}
 
-        .starttime-order,
-        .endtime-order {
-            font-size: 13px;
-            color: #bdbdbd;
-            white-space: nowrap;
-        }
+input:focus {
+    border-color: #7185ff;
+}
 
-        .time-order span:nth-child(2) {
-            color: #526bff;
-            font-weight: bold;
-        }
+input::placeholder {
+    color: gray;
+    font-size: 12px;
+    opacity: 1;
+}
 
-        .day-order {
-            min-width: 65px;
-            text-align: center;
-            color: #6680ff;
-            font-size: 13px;
-        }
+select {
+    width: 21%;
+    height: 35px;
+    border-radius: 8px;
+    background-color: rgba(24, 24, 24, 0.595);
+    border: 1px solid rgb(54, 54, 191);
+    color: aliceblue;
+}
 
-        .btndelte {
-            width: 38px;
-            height: 38px;
-            flex-shrink: 0;
-            border-radius: 9px;
-            border: 1px solid #353535;
-            background-color: #242424;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-        }
+option {
+    border-radius: 10px;
+}
 
-        .btndelte img {
-            width: 20px;
-            height: 20px;
-        }
+/* دکمه ثبت */
+.btn {
+    width: 90%;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid rgba(68, 63, 63, 0.818);
+}
+
+#btn {
+    width: 180px;
+    height: 40px;
+    background-color: rgb(57, 57, 156);
+    color: aliceblue;
+    font-size: 18px;
+    outline: none;
+    border: none;
+    border-radius: 13px;
+    cursor: pointer;
+}
+
+#btn:hover {
+    background-color: rgb(75, 75, 190);
+}
+
+/* عنوان لیست */
+.text {
+    width: 90%;
+    display: flex;
+    align-items: center;
+    color: antiquewhite;
+}
+
+.text h2 {
+    font-size: 18px;
+}
+
+/* لیست برنامه ها */
+ul {
+    width: 90%;
+    padding: 0;
+    margin: 20px 0;
+    list-style: none;
+    direction: ltr;
+}
+
+li {
+    width: 100%;
+    min-height: 65px;
+    padding: 10px 15px;
+    margin-top: 12px;
+    background-color: #151515;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    direction: rtl;
+    color: aliceblue;
+    gap: 10px;
+}
+
+.work-order {
+    flex: 1;
+    text-align: right;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.time-order {
+    width: auto;
+    min-width: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    direction: ltr;
+    padding: 0 12px;
+    border-left: 1px solid #333;
+    border-right: 1px solid #333;
+}
+
+.starttime-order,
+.endtime-order {
+    font-size: 13px;
+    color: #bdbdbd;
+    white-space: nowrap;
+}
+
+.time-order span:nth-child(2) {
+    color: #526bff;
+    font-weight: bold;
+}
+
+.day-order {
+    min-width: 65px;
+    text-align: center;
+    color: #6680ff;
+    font-size: 13px;
+}
+
+/* دکمه حذف */
+.btndelte {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    border: 1px solid #353535;
+    background-color: #242424;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.btndelte img {
+    width: 20px;
+    height: 20px;
+}
+
+/* چک باکس */
 .check-box {
     appearance: none;
     -webkit-appearance: none;
-
     width: 22px;
     height: 22px;
-
+    flex-shrink: 0;
     background-color: #181818;
     border: 2px solid #526bff;
     border-radius: 6px;
-
     cursor: pointer;
     transition: 0.2s;
 }
@@ -265,67 +339,177 @@
     border-color: #526bff;
 }
 
-.plan{
-    width: 90%;
-    height: auto;
-    display: flex;
-    justify-content: space-between;
-    margin-top: 30px;
-    margin-bottom: 30px;
-    border-bottom: 2px solid rgb(54, 54, 191);
-}
-.boxCheck{
-    width: 40%;
-    height: 100px;
-    border: 2px solid rgb(54, 54, 191);
-    border-radius: 17px;
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-around;
-    h2{
-        margin: 0;
-        padding: 0;
+/* =========================
+   LIGHT MODE
+========================= */
 
-    }
-    h3{
-        margin: 0;
-        padding: 0;
-    }
+body.light-mode {
+    background-color: #eef0fa;
+    color: #17172b;
 }
-.allWork{
-    width: 40%;
-    height: 100px;
-    border: 2px solid rgb(54, 54, 191);
-    border-radius: 17px;
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-around;
-    h2{
-        margin: 0;
-        padding: 0;
-    }
-    h3{
-        margin: 0;
-        padding: 0;
-    }
+
+body.light-mode form {
+    background-color: #fff;
+    border: 2px solid #b8b8e0;
+    box-shadow: 0 5px 25px rgba(50, 50, 120, 0.08);
 }
+
+body.light-mode .title {
+    color: #17172b;
+    border-bottom-color: #7777e8;
+}
+
+body.light-mode .text {
+    color: #17172b;
+}
+
+body.light-mode input,
+body.light-mode select {
+    background-color: #f7f7ff;
+    color: #17172b;
+    border: 1.5px solid #8888c9;
+}
+
+body.light-mode input:focus,
+body.light-mode select:focus {
+    border-color: #4545d9;
+    box-shadow: 0 0 0 2px rgba(69, 69, 217, 0.12);
+}
+
+body.light-mode input::placeholder {
+    color: #77778c;
+}
+
+body.light-mode #btn {
+    background-color: #4545c9;
+    color: white;
+}
+
+body.light-mode #btn:hover {
+    background-color: #3333a8;
+}
+
+body.light-mode .plan {
+    border-bottom-color: #7777d9;
+}
+
+body.light-mode .boxCheck,
+body.light-mode .allWork {
+    background-color: #f8f8ff;
+    border: 2px solid #8585d5;
+    color: #17172b;
+}
+
+body.light-mode .progress {
+    background-color: #d3d5e8;
+    border: 1px solid #a7a9cc;
+}
+
+body.light-mode #progressFill {
+    background-color: #4545d9;
+}
+
+body.light-mode #progressText {
+    color: #17172b;
+}
+
+body.light-mode li {
+    background-color: #fff;
+    color: #17172b;
+    border: 1.5px solid #b5b5d8;
+    box-shadow: 0 3px 8px rgba(40, 40, 100, 0.06);
+}
+
+body.light-mode .work-order {
+    color: #17172b;
+}
+
+body.light-mode .starttime-order,
+body.light-mode .endtime-order {
+    color: #55556b;
+}
+
+body.light-mode .time-order {
+    border-left-color: #c3c3dd;
+    border-right-color: #c3c3dd;
+}
+
+body.light-mode .day-order {
+    color: #4545c9;
+}
+
+body.light-mode .check-box {
+    background-color: #fff;
+    border: 2px solid #5555cf;
+}
+
+body.light-mode .check-box:checked {
+    background-color: #526bff;
+    border-color: #3535c9;
+}
+
+body.light-mode .btndelte {
+    background-color: #fff0f0;
+    border: 1px solid #e59b9b;
+}
+
+body.light-mode .menu {
+    background-color: #fff;
+    border: 2px solid #9999d9;
+    box-shadow: 0 4px 15px rgba(50, 50, 120, 0.08);
+}
+
+body.light-mode .creator span {
+    color: #44445c;
+}
+
+body.light-mode .creator strong {
+    color: #4545c9;
+}
+
+body.light-mode #darkligth {
+    background-color: #eeeeff;
+    color: #222255;
+    border: 1.5px solid #7777d9;
+}
+
+body.light-mode #darkligth:hover {
+    background-color: #ddddff;
+}
+
+body.light-mode .btn {
+    border-bottom-color: #c5c5dc;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
 @media (max-width: 700px) {
-
     body {
         padding: 15px 10px;
         justify-content: flex-start;
         gap: 15px;
     }
 
-    #username {
+    .menu {
         width: 100%;
-        max-width: 500px;
-        height: 42px;
-        font-size: 14px;
+        min-height: 60px;
+        padding: 10px 12px;
+        border-radius: 14px;
+    }
+
+    .creator {
+        font-size: 10px;
+    }
+
+    .creator strong {
+        font-size: 12px;
+    }
+
+    #darkligth {
+        font-size: 11px;
+        padding: 9px;
     }
 
     form {
@@ -447,21 +631,17 @@
         width: 19px;
         height: 19px;
     }
-    h3{
+
+    h3 {
         font-size: 10px;
     }
-    h2{
+
+    h2 {
         font-size: 15px;
     }
 }
 
 @media (max-width: 360px) {
-    h3{
-        font-size: 10px;
-    }
-    h2{
-        font-size: 15px;
-    }
     body {
         padding: 10px 6px;
     }

@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,33 +11,47 @@
 
 <body>
 
+    <div class="menu">
+        <div class="creator">
+            <span>ساخته شده توسط</span>
+            <strong>Arashk Ranjbar</strong>
+        </div>
 
+        <button id="darkligth" type="button">
+            🌙 حالت تاریک
+        </button>
+    </div>
 
     <form action="">
 
         <div class="title">
             <h1>برنامه ریزی روزانه</h1>
         </div>
+
         <div class="plan">
+
             <div class="boxCheck">
                 <h3>کار های انجام شده</h3>
                 <h2 id="boxCheck">0</h2>
             </div>
+
             <div class="allWork">
                 <h3>کل کارها</h3>
                 <h2 id="allWork">0</h2>
             </div>
 
         </div>
+
         <div class="progress-box">
-    <h3>درصد پیشرفت کارها</h3>
+            <h3>درصد پیشرفت کارها</h3>
 
-    <div class="progress">
-        <div id="progressFill"></div>
-    </div>
+            <div class="progress">
+                <div id="progressFill"></div>
+            </div>
 
-    <p id="progressText">0%</p>
-</div>
+            <p id="progressText">0%</p>
+        </div>
+
         <div class="inp">
             <input type="text" id="work" placeholder="کار مورد نظر">
             <input type="text" id="startTime" placeholder="زمان شروع">
@@ -65,6 +80,7 @@
 
     </form>
 
-<script src="./script.js"></script>
+    <script src="./script.js"></script>
+
 </body>
 </html>

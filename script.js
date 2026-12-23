@@ -12,11 +12,43 @@ const list = document.querySelector('ul');
 const boxCheck = document.getElementById('boxCheck');
 const allWork = document.getElementById('allWork');
 
+const menuDark = document.getElementById('darkligth');
 
-// اتصال به دیتابیس
+/* =========================
+   تغییر تم
+========================= */
+
+const savedTheme = localStorage.getItem('theme');
+
+if (savedTheme === 'light') {
+    document.body.classList.add('light-mode');
+    menuDark.textContent = '☀️ حالت روشن';
+} else {
+    document.body.classList.remove('light-mode');
+    menuDark.textContent = '🌙 حالت تاریک';
+}
+
+menuDark.addEventListener('click', () => {
+
+    document.body.classList.toggle('light-mode');
+
+    if (document.body.classList.contains('light-mode')) {
+        localStorage.setItem('theme', 'light');
+        menuDark.textContent = '☀️ حالت روشن';
+    } else {
+        localStorage.setItem('theme', 'dark');
+        menuDark.textContent = '🌙 حالت تاریک';
+    }
+
+});
+
+/* =========================
+   اتصال به دیتابیس
+========================= */
+
 window.onload = () => {
 
-    let request = indexedDB.open('contacts', 2);
+    const request = indexedDB.open('contacts', 2);
 
     request.onerror = () => {
         console.log('Database failed to open');
@@ -24,16 +56,15 @@ window.onload = () => {
 
     request.onupgradeneeded = (e) => {
 
-        let database = e.target.result;
+        const database = e.target.result;
 
         if (!database.objectStoreNames.contains('contacts')) {
-
             database.createObjectStore('contacts', {
                 keyPath: 'id',
                 autoIncrement: true
             });
-
         }
+
     };
 
     request.onsuccess = () => {
@@ -44,11 +75,15 @@ window.onload = () => {
 
         displayData();
         updateStats();
+
     };
+
 };
 
+/* =========================
+   اضافه کردن کار
+========================= */
 
-// اضافه کردن کار
 const addData = (e) => {
 
     e.preventDefault();
@@ -61,7 +96,7 @@ const addData = (e) => {
         return;
     }
 
-    let NewItem = {
+    const newItem = {
         work: myName.value.trim(),
         startTime: startTime.value.trim(),
         endTime: endTime.value.trim(),
@@ -69,11 +104,10 @@ const addData = (e) => {
         completed: false
     };
 
-    let transaction = db.transaction(['contacts'], 'readwrite');
+    const transaction = db.transaction(['contacts'], 'readwrite');
+    const objectStore = transaction.objectStore('contacts');
 
-    let objectStore = transaction.objectStore('contacts');
-
-    objectStore.add(NewItem);
+    objectStore.add(newItem);
 
     transaction.oncomplete = () => {
 
@@ -83,43 +117,45 @@ const addData = (e) => {
 
         displayData();
         updateStats();
+
     };
 
     transaction.onerror = () => {
         console.log('Error adding contact');
     };
+
 };
 
+/* =========================
+   نمایش کارها
+========================= */
 
-// نمایش کارها
 const displayData = () => {
 
     list.innerHTML = '';
 
-    let transaction = db.transaction(['contacts'], 'readonly');
-
-    let objectStore = transaction.objectStore('contacts');
+    const transaction = db.transaction(['contacts'], 'readonly');
+    const objectStore = transaction.objectStore('contacts');
 
     objectStore.openCursor(null, 'prev').onsuccess = (e) => {
 
-        let cursor = e.target.result;
+        const cursor = e.target.result;
 
         if (cursor) {
 
-            let data = cursor.value;
+            const data = cursor.value;
 
-            let listItem = document.createElement('li');
+            const listItem = document.createElement('li');
 
-            let name = document.createElement('span');
-            let start = document.createElement('span');
-            let end = document.createElement('span');
-            let dayText = document.createElement('span');
+            const name = document.createElement('span');
+            const start = document.createElement('span');
+            const end = document.createElement('span');
+            const dayText = document.createElement('span');
 
-            let checkBox = document.createElement('input');
-
+            const checkBox = document.createElement('input');
             checkBox.type = 'checkbox';
 
-            let timeorder = document.createElement('div');
+            const timeorder = document.createElement('div');
 
             name.textContent = data.work;
             start.textContent = data.startTime;
@@ -134,19 +170,15 @@ const displayData = () => {
             timeorder.classList.add('time-order');
             checkBox.classList.add('check-box');
 
-            // خواندن وضعیت ذخیره شده
+            /* وضعیت ذخیره شده چک باکس */
             checkBox.checked = data.completed === true;
 
-            // تنظیم ظاهر کار
             if (checkBox.checked) {
-
                 name.style.textDecoration = 'line-through';
                 name.style.color = 'rgba(68, 63, 63, 0.818)';
-
             }
 
-            let line = document.createElement('span');
-
+            const line = document.createElement('span');
             line.textContent = ' - ';
 
             timeorder.appendChild(start);
@@ -160,51 +192,38 @@ const displayData = () => {
 
             listItem.setAttribute('data-contact-id', data.id);
 
-
-            // تغییر وضعیت چک‌باکس و ذخیره در دیتابیس
+            /* ذخیره وضعیت چک باکس */
             checkBox.addEventListener('change', () => {
 
-                let updateTransaction = db.transaction(
+                const updateTransaction = db.transaction(
                     ['contacts'],
                     'readwrite'
                 );
 
-                let store = updateTransaction.objectStore('contacts');
-
-                let getRequest = store.get(data.id);
+                const store = updateTransaction.objectStore('contacts');
+                const getRequest = store.get(data.id);
 
                 getRequest.onsuccess = () => {
 
-                    let savedData = getRequest.result;
+                    const savedData = getRequest.result;
 
                     if (savedData) {
-
                         savedData.completed = checkBox.checked;
-
                         store.put(savedData);
-
                     }
+
                 };
 
-                // تغییر ظاهر کار
                 if (checkBox.checked) {
-
                     name.style.textDecoration = 'line-through';
                     name.style.color = 'rgba(68, 63, 63, 0.818)';
-
                 } else {
-
                     name.style.textDecoration = 'none';
-                    name.style.color = 'white';
-
+                    name.style.color = '';
                 }
 
                 updateTransaction.oncomplete = () => {
-
-                    console.log('Checkbox saved:', checkBox.checked);
-
                     updateStats();
-
                 };
 
                 updateTransaction.onerror = () => {
@@ -213,14 +232,17 @@ const displayData = () => {
 
             });
 
-
-            // دکمه حذف
-            let deleteButton = document.createElement('button');
+            /* دکمه حذف */
+            const deleteButton = document.createElement('button');
 
             deleteButton.type = 'button';
 
             deleteButton.innerHTML = `
-                <img src="./image/icons8-trash-100.png"     style="filter: brightness(0) saturate(100%) invert(17%) sepia(95%) saturate(6500%) hue-rotate(355deg) brightness(100%) contrast(110%);"alt="حذف">
+                <img
+                    src="./image/icons8-trash-100.png"
+                    style="filter: brightness(0) saturate(100%) invert(17%) sepia(95%) saturate(6500%) hue-rotate(355deg) brightness(100%) contrast(110%);"
+                    alt="حذف"
+                >
             `;
 
             deleteButton.classList.add('btndelte');
@@ -235,30 +257,33 @@ const displayData = () => {
 
         } else if (!list.firstChild) {
 
-            let listItem = document.createElement('li');
+            const listItem = document.createElement('li');
 
             listItem.textContent = 'هنوز برنامه‌ای ثبت نشده است';
 
             list.appendChild(listItem);
 
         }
+
     };
+
 };
 
+/* =========================
+   محاسبه آمار
+========================= */
 
-// محاسبه آمار
 const updateStats = () => {
 
-    let transaction = db.transaction(['contacts'], 'readonly');
-
-    let objectStore = transaction.objectStore('contacts');
+    const transaction = db.transaction(['contacts'], 'readonly');
+    const objectStore = transaction.objectStore('contacts');
 
     let total = 0;
     let completed = 0;
 
     objectStore.openCursor().onsuccess = (e) => {
 
-        let cursor = e.target.result;
+        const cursor = e.target.result;
 
         if (cursor) {
 
@@ -274,33 +299,35 @@ const updateStats = () => {
 
             boxCheck.textContent = completed;
             allWork.textContent = total;
-            boxCheck.textContent = completed;
-allWork.textContent = total;
 
-let percentage = total === 0
-    ? 0
-    : Math.round((completed / total) * 100);
+            const percentage = total === 0
+                ? 0
+                : Math.round((completed / total) * 100);
 
-document.getElementById('progressFill').style.width =
-    percentage + '%';
+            document.getElementById('progressFill').style.width =
+                percentage + '%';
 
-document.getElementById('progressText').textContent =
-    percentage + '%';
+            document.getElementById('progressText').textContent =
+                percentage + '%';
+
         }
+
     };
+
 };
 
+/* =========================
+   حذف کار
+========================= */
 
-// حذف کار
 const deleteItem = (e) => {
 
-    let contactId = Number(
-        e.target.closest('li').getAttribute('data-contact-id')
+    const contactId = Number(
+        e.currentTarget.closest('li').getAttribute('data-contact-id')
     );
 
-    let transaction = db.transaction(['contacts'], 'readwrite');
-
-    let objectStore = transaction.objectStore('contacts');
+    const transaction = db.transaction(['contacts'], 'readwrite');
+    const objectStore = transaction.objectStore('contacts');
 
     objectStore.delete(contactId);
 
@@ -314,6 +341,7 @@ const deleteItem = (e) => {
     transaction.onerror = () => {
         console.log('Error deleting contact');
     };
+
 };
 
 
